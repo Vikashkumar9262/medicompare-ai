@@ -1,0 +1,7 @@
+a_composition,a_form,a_route,a_release,b_composition,b_form,b_route,b_release,label,group
+Paracetamol 650 mg,tablet,oral,immediate,Paracetamol 0.65 g,tablet,oral,immediate,1,demo1
+Paracetamol 650 mg,tablet,oral,immediate,Paracetamol 500 mg,tablet,oral,immediate,0,demo1
+Paracetamol 650 mg,tablet,oral,immediate,Paracetamol 650 mg,tablet,oral,extended,0,demo1
+Paracetamol 650 mg,tablet,oral,immediate,Paracetamol 650 mg,tablet,oral,unknown,0,demo1
+A 10 mg + B 20 mg,tablet,oral,immediate,B 20 mg + A 10 mg,tablet,oral,immediate,1,demo2
+A 10 mg + B 20 mg,tablet,oral,immediate,A 10 mg,tablet,oral,immediate,0,demo2

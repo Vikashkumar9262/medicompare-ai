@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: medicompare
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: medicompare
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U medicompare']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  api:
+    build: .
+    environment: &backend_env
+      DATABASE_URL: postgresql+psycopg://medicompare:localdev@db:5432/medicompare
+      REDIS_URL: redis://redis:6379/0
+      DEMO_SEED: 'false'
+      BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:-}
+    ports: ['127.0.0.1:8000:8000']
+    depends_on:
+      db: {condition: service_healthy}
+    volumes: ['./data/raw:/app/data/raw:ro', './models:/app/models:ro']
+  worker:
+    build: .
+    command: ['celery','-A','pipelines.worker:app','worker','--loglevel=INFO','--concurrency=1']
+    environment: *backend_env
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    volumes: ['./data/raw:/app/data/raw:ro', './models:/app/models:ro']
+  frontend:
+    build: ./frontend
+    ports: ['127.0.0.1:5173:80']
+    depends_on: [api]
+volumes:
+  pgdata:

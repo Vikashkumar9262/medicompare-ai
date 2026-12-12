@@ -1,0 +1,7 @@
+# Marketplace price research
+
+Apply after the comparison-first and simple-frontend patches. Requires DDGS installed and `WEB_SEARCH_PROVIDER=ddgs` in `.env`. No new dependencies or model fitting. Restart FastAPI and React. On the price screen, choose the original medicine or a catalogue candidate and tap Check online stores.
+
+POST /api/photo-search/marketplaces accepts the existing confirmed comparison body plus optional candidate_id (a current comparison result). Searches six marketplace domains concurrently (3 workers). It never fetches product pages, resolves opaque redirects, uses login credentials, submits photos, or checks out. It requires HTTPS source URLs on the requested domain and a lexical title match. This is not independent product identity verification. It returns an explicit snippet price only if there is a single INR amount and no detected promotional/MRP wording. Unit arithmetic is limited to explicit tablet/capsule counts. Search snippets may be stale or misleading and are never live verified offers; no price ranking or cheapest recommendation is produced. All stock/delivery statuses are unknown. Search time is not price observation time. No listing means no usable result, not out of stock. Some retailers may not expose relevant pages in search engines; official feeds/permissions and PIN-specific inventory would be needed for verified offers. Catalogue candidates are not validated substitutes.
+
+Test: python -m pytest -q. Live DDGS depends on upstream services and may be unavailable.

@@ -1,0 +1,11 @@
+external_id,brand,manufacturer,composition,form,route,release,source,source_url,generic,demo,reviewed,seller,price,pack_units,observed_at,kind,offer_url
+D1,Demo Para A,Demo Manufacturer A,Paracetamol 650 mg,tablet,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy One,35,10,2026-01-01,demo,
+D1,Demo Para A,Demo Manufacturer A,Paracetamol 650 mg,tablet,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy Two,32,10,2026-01-01,demo,
+D2,Demo Para B,Demo Manufacturer B,Paracetamol 650 mg,tablet,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy One,26,10,2026-01-01,demo,
+D3,Demo Para C,Demo Manufacturer C,Paracetamol 650 mg,tablet,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy Two,28.50,15,2026-01-01,demo,
+D4,Demo Generic P,Demo Generic Manufacturer,Paracetamol 650 mg,tablet,oral,immediate,Synthetic catalogue,,true,true,true,Demo Pharmacy Three,12,10,2026-01-01,demo,
+D5,Demo Para 500,Demo Manufacturer A,Paracetamol 500 mg,tablet,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy One,20,10,2026-01-01,demo,
+D6,Demo Para ER,Demo Manufacturer A,Paracetamol 650 mg,tablet,oral,extended,Synthetic catalogue,,false,true,true,Demo Pharmacy One,24,10,2026-01-01,demo,
+D7,Demo Combo,Demo Manufacturer B,Paracetamol 650 mg + Caffeine 50 mg,tablet,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy Two,30,10,2026-01-01,demo,
+D8,Demo Unknown,Demo Manufacturer C,Paracetamol 650 mg,tablet,oral,unknown,Synthetic catalogue,,false,true,false,Demo Pharmacy Three,10,10,2026-01-01,demo,
+D9,Demo Capsule,Demo Manufacturer C,Paracetamol 650 mg,capsule,oral,immediate,Synthetic catalogue,,false,true,true,Demo Pharmacy Three,15,10,2026-01-01,demo,
